@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CompTIA A+ Core 1 (220-1201) — 6-Week Study Plan</title>
+<style>
+  :root{
+    --ink:#1c2430;
+    --ink-soft:#5b6675;
+    --paper:#f6f5f2;
+    --card:#ffffff;
+    --line:#e6e3dc;
+    --red:#c8102e;
+    --red-soft:#fbe9ea;
+    --purple:#6a3fa0;
+    --purple-soft:#f1eaf8;
+    --teal:#0f7a72;
+    --teal-soft:#e6f4f2;
+    --amber:#b3711a;
+    --amber-soft:#faf0e0;
+    --blue:#2760c4;
+    --blue-soft:#e9f0fc;
+    --slate:#4a5568;
+    --slate-soft:#eef0f3;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.5;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:32px 20px 80px;}
+
+  header.hero{
+    background:linear-gradient(135deg,#1c2430,#33445c);
+    color:#fff;
+    border-radius:var(--radius);
+    padding:36px 32px;
+    margin-bottom:24px;
+  }
+  header.hero h1{margin:0 0 6px;font-size:1.7rem;}
+  header.hero .sub{color:#c9d2e0;font-size:0.98rem;margin-bottom:20px;}
+  .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+  .stat{background:rgba(255,255,255,0.08);border-radius:10px;padding:12px 14px;}
+  .stat .num{font-size:1.25rem;font-weight:700;}
+  .stat .lab{font-size:0.75rem;color:#c9d2e0;text-transform:uppercase;letter-spacing:.04em;}
+
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:24px 26px;
+    margin-bottom:20px;
+  }
+  .card h2{margin-top:0;font-size:1.15rem;display:flex;align-items:center;gap:10px;}
+  .card h2 .tag{
+    font-size:0.7rem;font-weight:700;letter-spacing:.03em;
+    padding:3px 9px;border-radius:20px;color:#fff;
+  }
+  p.note{color:var(--ink-soft);font-size:0.92rem;}
+
+  /* domain weight bars */
+  .domain-row{display:flex;align-items:center;gap:12px;margin:10px 0;}
+  .domain-row .name{width:230px;font-size:0.9rem;flex-shrink:0;}
+  .domain-row .bar-bg{flex:1;background:var(--slate-soft);border-radius:20px;height:14px;overflow:hidden;}
+  .domain-row .bar-fill{height:100%;border-radius:20px;}
+  .domain-row .pct{width:44px;text-align:right;font-size:0.85rem;font-weight:700;color:var(--ink-soft);}
+
+  table{width:100%;border-collapse:collapse;font-size:0.9rem;}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);}
+  th{color:var(--ink-soft);font-weight:600;font-size:0.8rem;text-transform:uppercase;letter-spacing:.03em;}
+
+  .week{border-left:5px solid var(--slate);}
+  .week.mobile{border-color:var(--red);}
+  .week.network{border-color:var(--blue);}
+  .week.hw1{border-color:var(--purple);}
+  .week.hw2{border-color:var(--amber);}
+  .week.tshoot{border-color:var(--teal);}
+  .week.review{border-color:var(--ink);}
+
+  .tag.mobile{background:var(--red);}
+  .tag.network{background:var(--blue);}
+  .tag.hw1{background:var(--purple);}
+  .tag.hw2{background:var(--amber);}
+  .tag.tshoot{background:var(--teal);}
+  .tag.review{background:var(--ink);}
+
+  .week .dates{color:var(--ink-soft);font-size:0.85rem;margin-top:-6px;margin-bottom:14px;}
+
+  ul.obj{list-style:none;padding:0;margin:0;}
+  ul.obj li{
+    display:flex;gap:10px;align-items:flex-start;
+    padding:7px 0;border-bottom:1px dashed var(--line);
+    font-size:0.92rem;
+  }
+  ul.obj li:last-child{border-bottom:none;}
+  ul.obj input[type=checkbox]{margin-top:3px;width:16px;height:16px;flex-shrink:0;accent-color:var(--teal);cursor:pointer;}
+  ul.obj b{color:var(--ink);}
+  .practice-line{
+    margin-top:14px;padding:10px 14px;background:var(--slate-soft);border-radius:8px;
+    font-size:0.87rem;color:var(--ink-soft);
+  }
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  @media (max-width:640px){
+    .grid2{grid-template-columns:1fr;}
+    .stat-grid{grid-template-columns:repeat(2,1fr);}
+    .domain-row .name{width:150px;font-size:0.8rem;}
+  }
+
+  .daytemplate td.off{background:var(--teal-soft);}
+  .daytemplate td.work{background:var(--slate-soft);}
+
+  .progress-wrap{display:flex;align-items:center;gap:14px;margin-bottom:16px;}
+  .progress-bar-bg{flex:1;height:16px;background:var(--slate-soft);border-radius:20px;overflow:hidden;}
+  .progress-bar-fill{height:100%;background:linear-gradient(90deg,var(--teal),#17a897);width:0%;transition:width .3s ease;}
+  #progressPct{font-weight:700;font-size:1rem;min-width:48px;text-align:right;}
+
+  .flash{
+    display:inline-block;background:var(--red-soft);color:var(--red);
+    border-radius:8px;padding:6px 12px;margin:4px 6px 0 0;font-size:0.85rem;font-weight:600;
+  }
+
+  .foot{text-align:center;color:var(--ink-soft);font-size:0.8rem;margin-top:30px;}
+
+  @media print{
+    body{background:#fff;}
+    header.hero{background:#1c2430 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <h1>CompTIA A+ Core 1 (220-1201)</h1>
+    <div class="sub">6-Week Study Plan · Built from your official exam objectives (v2.0)</div>
+    <div class="stat-grid">
+      <div class="stat"><div class="num">Sep 7, 2026</div><div class="lab">Target exam week</div></div>
+      <div class="stat"><div class="num">~13.5 hrs</div><div class="lab">Study time / week</div></div>
+      <div class="stat"><div class="num">90 / 90 min</div><div class="lab">Questions / time limit</div></div>
+      <div class="stat"><div class="num">675 / 900</div><div class="lab">Passing score</div></div>
+    </div>
+  </header>
+
+  <div class="card">
+    <h2>Exam Domain Weights</h2>
+    <p class="note">Straight from the CompTIA objectives document — domains 3 and 5 make up more than half the exam.</p>
+    <div class="domain-row">
+      <div class="name">1.0 Mobile Devices</div>
+      <div class="bar-bg"><div class="bar-fill" style="width:13%;background:var(--red);"></div></div>
+      <div class="pct">13%</div>
+    </div>
+    <div class="domain-row">
+      <div class="name">2.0 Networking</div>
+      <div class="bar-bg"><div class="bar-fill" style="width:23%;background:var(--blue);"></div></div>
+      <div class="pct">23%</div>
+    </div>
+    <div class="domain-row">
+      <div class="name">3.0 Hardware</div>
+      <div class="bar-bg"><div class="bar-fill" style="width:25%;background:var(--purple);"></div></div>
+      <div class="pct">25%</div>
+    </div>
+    <div class="domain-row">
+      <div class="name">4.0 Virtualization &amp; Cloud</div>
+      <div class="bar-bg"><div class="bar-fill" style="width:11%;background:var(--amber);"></div></div>
+      <div class="pct">11%</div>
+    </div>
+    <div class="domain-row">
+      <div class="name">5.0 HW &amp; Network Troubleshooting</div>
+      <div class="bar-bg"><div class="bar-fill" style="width:28%;background:var(--teal);"></div></div>
+      <div class="pct">28%</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Weekly Time Template</h2>
+    <p class="note">You work Saturday–Wednesday, 3 PM–11 PM, with Thursday/Friday off. Short pre-shift blocks handle Watch + Read; your two full days off handle Apply + Practice.</p>
+    <table class="daytemplate">
+      <tr><th>Day</th><th>Type</th><th>Window</th><th>Time</th><th>Focus</th></tr>
+      <tr><td>Saturday</td><td class="work">Workday</td><td>Before shift</td><td>1.5 hrs</td><td>Watch + Read</td></tr>
+      <tr><td>Sunday</td><td class="work">Workday</td><td>Before shift</td><td>1.5 hrs</td><td>Watch + Read</td></tr>
+      <tr><td>Monday</td><td class="work">Workday</td><td>Before shift</td><td>1.5 hrs</td><td>Watch + Read</td></tr>
+      <tr><td>Tuesday</td><td class="work">Workday</td><td>Before shift</td><td>1 hr</td><td>Watch + Read</td></tr>
+      <tr><td>Wednesday</td><td class="work">Workday</td><td>Before shift</td><td>1 hr</td><td>Watch + Read</td></tr>
+      <tr><td>Thursday</td><td class="off">Day off</td><td>Extended session</td><td>3.5 hrs</td><td>Apply + Practice</td></tr>
+      <tr><td>Friday</td><td class="off">Day off</td><td>Extended session</td><td>3.5 hrs</td><td>Apply + Practice</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Overall Progress</h2>
+    <div class="progress-wrap">
+      <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
+      <span id="progressPct">0%</span>
+    </div>
+    <p class="note">Check off objectives as you cover them below. Your progress saves automatically in this browser on this device. Opening the file on a different device (or in a different browser) starts a separate checklist there — it doesn't sync between devices.</p>
+    <button id="resetBtn" style="border:1px solid var(--line);background:var(--slate-soft);color:var(--ink-soft);padding:6px 14px;border-radius:8px;font-size:0.82rem;cursor:pointer;">Reset progress on this device</button>
+  </div>
+
+  <!-- WEEK 1 -->
+  <div class="card week mobile">
+    <h2><span class="tag mobile">Week 1 · 13%</span> Mobile Devices</h2>
+    <div class="dates">Jul 27 – Aug 2, 2026</div>
+    <ul class="obj">
+      <li><input type="checkbox" data-id="1.1"><span><b>1.1</b> Mobile hardware &amp; replacement — battery, keyboard/keys, RAM, HDD/SSD, wireless cards, Wi-Fi antenna, camera/webcam, microphone, biometrics/near-field scanner</span></li>
+      <li><input type="checkbox" data-id="1.2"><span><b>1.2</b> Accessories &amp; connectivity — USB-C/microUSB/Lightning, NFC, Bluetooth, tethering/hotspot, docking stations, port replicators, styluses, headsets</span></li>
+      <li><input type="checkbox" data-id="1.3"><span><b>1.3</b> Mobile network config &amp; app support — cellular (3G/4G/5G), Wi-Fi, Bluetooth pairing, GPS/location services, MDM (corporate vs. BYOD), sync &amp; data caps</span></li>
+    </ul>
+    <div class="practice-line">Practice: Udemy Mobile Devices section + Questions Part 1 (1–100), mobile items. Flashcards: connector types, MDM terms.</div>
+  </div>
+
+  <!-- WEEK 2 -->
+  <div class="card week network">
+    <h2><span class="tag network">Week 2 · 23%</span> Networking</h2>
+    <div class="dates">Aug 3 – Aug 9, 2026</div>
+    <ul class="obj">
+      <li><input type="checkbox" data-id="2.1"><span><b>2.1</b> TCP/UDP ports &amp; protocols — memorize cold: 20-21 FTP, 22 SSH, 23 Telnet, 25 SMTP, 53 DNS, 67/68 DHCP, 80 HTTP, 110 POP3, 143 IMAP, 137-139 NetBIOS, 389 LDAP, 443 HTTPS, 445 SMB/CIFS, 3389 RDP; TCP vs. UDP</span></li>
+      <li><input type="checkbox" data-id="2.2"><span><b>2.2</b> Wireless — 2.4/5/6GHz, channels, 802.11 standards, Bluetooth, NFC, RFID</span></li>
+      <li><input type="checkbox" data-id="2.3"><span><b>2.3</b> Networked host services — DNS, DHCP, fileshare, print/mail/web/database servers, AAA, NTP, spam gateways, UTM, load balancers, proxy servers, SCADA, IoT</span></li>
+      <li><input type="checkbox" data-id="2.4"><span><b>2.4</b> Config concepts — DNS record types (A/AAAA/CNAME/MX/TXT), DKIM/SPF/DMARC, DHCP leases/reservations/scope, VLAN, VPN</span></li>
+      <li><input type="checkbox" data-id="2.5"><span><b>2.5</b> Networking hardware — routers, switches (managed/unmanaged), APs, patch panels, firewalls, PoE, cable modem, DSL, ONT, NIC/MAC</span></li>
+      <li><input type="checkbox" data-id="2.6"><span><b>2.6</b> SOHO wired/wireless config — IPv4/IPv6, APIPA, static/dynamic, subnet mask, gateway</span></li>
+      <li><input type="checkbox" data-id="2.7"><span><b>2.7</b> Internet &amp; network types — satellite, fiber, cable, DSL, cellular, WISP, LAN/WAN/PAN/MAN/SAN/WLAN</span></li>
+      <li><input type="checkbox" data-id="2.8"><span><b>2.8</b> Networking tools — crimper, cable stripper, Wi-Fi analyzer, toner probe, punchdown tool, cable tester, loopback plug, network tap</span></li>
+    </ul>
+    <div class="practice-line">Practice: Udemy Networking section + Questions Part 2 (101–200). Drill port numbers daily until instant recall.</div>
+  </div>
+
+  <!-- WEEK 3 -->
+  <div class="card week hw1">
+    <h2><span class="tag hw1">Week 3 · 25%</span> Hardware, Part 1</h2>
+    <div class="dates">Aug 10 – Aug 16, 2026</div>
+    <ul class="obj">
+      <li><input type="checkbox" data-id="3.1"><span><b>3.1</b> Display components — LCD (IPS/TN/VA), OLED, Mini-LED, touchscreen/digitizer, inverter, pixel density, refresh rate, resolution, color gamut</span></li>
+      <li><input type="checkbox" data-id="3.2"><span><b>3.2</b> Cable types &amp; connectors — copper (categories, coax, STP/UTP), fiber (single/multimode), Thunderbolt, HDMI/DisplayPort/DVI/VGA/USB-C, SATA/eSATA, RJ45/RJ11, ST/SC/LC, USB 2.0/3.0, Lightning</span></li>
+      <li><input type="checkbox" data-id="3.3"><span><b>3.3</b> RAM — SODIMM vs. DIMM, DDR generations, ECC vs. non-ECC, channel configs</span></li>
+      <li><input type="checkbox" data-id="3.4"><span><b>3.4</b> Storage devices — HDD spindle speeds &amp; form factors, SSD interfaces (NVMe/SATA, M.2/mSATA), RAID 0/1/5/6/10, removable storage, optical drives</span></li>
+    </ul>
+    <div class="practice-line">Practice: Udemy Hardware (cables/RAM/storage) + Questions Part 3 (201–300), hardware items.</div>
+  </div>
+
+  <!-- WEEK 4 -->
+  <div class="card week hw2">
+    <h2><span class="tag hw2">Week 4 · 25% + 11%</span> Hardware, Part 2 + Virtualization &amp; Cloud</h2>
+    <div class="dates">Aug 17 – Aug 23, 2026</div>
+    <ul class="obj">
+      <li><input type="checkbox" data-id="3.5"><span><b>3.5</b> Motherboards/CPUs/add-on cards — form factors (ATX/microATX/ITX), connector types, BIOS/UEFI (boot options, TPM, Secure Boot, passwords), CPU sockets (AMD/Intel), x86/x64/ARM, expansion cards, cooling</span></li>
+      <li><input type="checkbox" data-id="3.6"><span><b>3.6</b> Power supplies — voltage input, 20+4 pin connector, modular PSU, wattage, efficiency, redundant PSU</span></li>
+      <li><input type="checkbox" data-id="3.7"><span><b>3.7</b> Printers/MFDs — PCL vs. postscript, drivers, USB/Ethernet/wireless, duplex/orientation/tray/quality, print server, security, network scan</span></li>
+      <li><input type="checkbox" data-id="3.8"><span><b>3.8</b> Printer maintenance — laser (toner, maintenance kit), inkjet (cartridge, printhead), thermal (feed assembly, special paper), impact (ribbon, multipart paper)</span></li>
+      <li><input type="checkbox" data-id="4.1"><span><b>4.1</b> Virtualization — purpose of VMs (sandbox, test/dev, app virtualization), requirements, desktop virtualization/VDI, containers, Type 1 vs. Type 2 hypervisors</span></li>
+      <li><input type="checkbox" data-id="4.2"><span><b>4.2</b> Cloud computing — private/public/hybrid/community cloud, IaaS/PaaS/SaaS, shared vs. dedicated resources, metered utilization, elasticity, availability, file sync, multitenancy</span></li>
+    </ul>
+    <div class="practice-line">Practice: Udemy Hardware (motherboard/power/printer) + Virtualization/Cloud sections + Questions Part 4 (301–455).</div>
+  </div>
+
+  <!-- WEEK 5 -->
+  <div class="card week tshoot">
+    <h2><span class="tag tshoot">Week 5 · 28%</span> Hardware and Network Troubleshooting</h2>
+    <div class="dates">Aug 24 – Aug 30, 2026</div>
+    <ul class="obj">
+      <li><input type="checkbox" data-id="5.1"><span><b>5.1</b> Motherboards, RAM, CPUs, power — POST beeps, crash screens, blank screen, no power, sluggish performance, overheating, burning smell, random shutdown, capacitor swelling, inaccurate date/time</span></li>
+      <li><input type="checkbox" data-id="5.2"><span><b>5.2</b> Drive &amp; RAID issues — LED status, grinding/clicking noises, bootable device not found, data loss/corruption, RAID failure, S.M.A.R.T. failure, low IOPS, missing drives, audible alarms</span></li>
+      <li><input type="checkbox" data-id="5.3"><span><b>5.3</b> Video/projector/display — incorrect input, cabling, burnt-out bulb, fuzzy/dim image, dead pixels, flashing screen, incorrect color, sizing/distortion, audio issues</span></li>
+      <li><input type="checkbox" data-id="5.4"><span><b>5.4</b> Mobile device issues — poor battery health, swollen battery, broken screen, improper charging, liquid/physical damage, overheating, malware, digitizer/touch calibration, connectivity, degraded performance</span></li>
+      <li><input type="checkbox" data-id="5.5"><span><b>5.5</b> Network issues — intermittent wireless, slow speeds, limited connectivity, jitter, poor VoIP quality, port flapping, high latency, interference, auth failures, intermittent internet</span></li>
+      <li><input type="checkbox" data-id="5.6"><span><b>5.6</b> Printer issues — lines/garbled/faded prints, jams, misfeeds, speckling, double images, finishing/staple/hole-punch issues, tray not recognized, connectivity, frozen queue</span></li>
+    </ul>
+    <div class="practice-line">Practice: scenario-based questions only this week. Narrate the troubleshooting logic out loud (identify → theorize → test → resolve → verify → document).</div>
+  </div>
+
+  <!-- WEEK 6 -->
+  <div class="card week review">
+    <h2><span class="tag review">Week 6</span> Final Review &amp; Timed Practice Exams</h2>
+    <div class="dates">Aug 31 – Sep 6, 2026</div>
+    <table>
+      <tr><th>Days</th><th>Focus</th></tr>
+      <tr><td>Mon–Wed (pre-shift)</td><td>Go through the exam objectives PDF line by line. Say each bullet out loud. Flag anything shaky.</td></tr>
+      <tr><td>Thu (day off)</td><td>Full timed practice exam: 90 questions, 90-minute clock, no notes. Review every miss.</td></tr>
+      <tr><td>Fri (day off)</td><td>Second timed practice exam, prioritizing Thursday's weakest domain(s). Re-drill ports, cables, RAID levels.</td></tr>
+      <tr><td>Sat–Sun before exam</td><td>Light review only — flashcards + objectives checklist. No new material, get rest.</td></tr>
+    </table>
+    <p class="note" style="margin-top:14px;"><b>Readiness check:</b> if you can explain every bullet in the objectives doc without hesitating, you're ready.</p>
+  </div>
+
+  <div class="card">
+    <h2>Standing Flashcards (all 6 weeks)</h2>
+    <p class="note">Keep these in rotation the whole plan, not just their "home" week — they get tested across every domain.</p>
+    <span class="flash">TCP/UDP port numbers</span>
+    <span class="flash">Cable connectors by sight</span>
+    <span class="flash">RAID 0/1/5/6/10</span>
+    <span class="flash">IPv4 private ranges + APIPA</span>
+    <span class="flash">DNS record types</span>
+  </div>
+
+  <div class="foot">
+    CompTIA A+ Core 1 (220-1201) · 6-Week Study Plan · Built from CompTIA Exam Objectives v2.0
+  </div>
+
+</div>
+
+<script>
+  const STORAGE_KEY = 'a1201-study-plan-progress';
+  const boxes = document.querySelectorAll('ul.obj input[type=checkbox]');
+  const bar = document.getElementById('progressBar');
+  const pct = document.getElementById('progressPct');
+  const resetBtn = document.getElementById('resetBtn');
+
+  function storageAvailable(){
+    try{
+      const t = '__test__';
+      window.localStorage.setItem(t, t);
+      window.localStorage.removeItem(t);
+      return true;
+    }catch(e){
+      return false;
+    }
+  }
+  const canPersist = storageAvailable();
+
+  function loadState(){
+    if(!canPersist) return;
+    try{
+      const saved = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || '{}');
+      boxes.forEach(b => {
+        const id = b.getAttribute('data-id');
+        if(saved[id]) b.checked = true;
+      });
+    }catch(e){ /* ignore malformed storage */ }
+  }
+
+  function saveState(){
+    if(!canPersist) return;
+    const state = {};
+    boxes.forEach(b => { state[b.getAttribute('data-id')] = b.checked; });
+    try{ window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){ /* storage full or blocked */ }
+  }
+
+  function updateProgress(){
+    const total = boxes.length;
+    const checked = Array.from(boxes).filter(b=>b.checked).length;
+    const p = total ? Math.round((checked/total)*100) : 0;
+    bar.style.width = p + '%';
+    pct.textContent = p + '%';
+  }
+
+  boxes.forEach(b => b.addEventListener('change', () => { saveState(); updateProgress(); }));
+
+  if(resetBtn){
+    resetBtn.addEventListener('click', () => {
+      boxes.forEach(b => { b.checked = false; });
+      saveState();
+      updateProgress();
+    });
+  }
+
+  loadState();
+  updateProgress();
+  if(!canPersist && resetBtn){
+    resetBtn.style.display = 'none';
+  }
+</script>
+
+</body>
+</html>
